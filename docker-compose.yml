@@ -1,0 +1,28 @@
+services:
+  # Aplicação Copa 2026 - Frontend
+  copa2026-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: copa2026-countdown
+    ports:
+      - "8026:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - copa2026-network
+    labels:
+      - "com.copa2026.description=Copa do Mundo 2026 Countdown Timer"
+      - "com.copa2026.version=1.0.0"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  copa2026-network:
+    driver: bridge
+    name: copa2026-network

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Aplicação em modo desenvolvimento com hot reload
+  copa2026-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: copa2026-countdown-dev
+    ports:
+      - "5173:5173"  # Porta padrão do Vite
+    volumes:
+      # Monta o código fonte para hot reload
+      - .:/app
+      # Evita montar node_modules do host
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_PORT=5173
+    networks:
+      - copa2026-dev-network
+    command: npm run dev -- --host
+    restart: unless-stopped
+    labels:
+      - "com.copa2026.description=Copa 2026 Development Environment"
+      - "com.copa2026.environment=development"
+
+networks:
+  copa2026-dev-network:
+    driver: bridge
+    name: copa2026-dev-network
