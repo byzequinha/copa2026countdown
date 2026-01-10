@@ -1,5 +1,5 @@
 import matchesData from '../data/worldCupMatches.json';
-import { WorldCupMatchesData, Match } from '../types/countdown';
+import { WorldCupMatchesData } from '../types/countdown';
 
 const data = matchesData as WorldCupMatchesData;
 

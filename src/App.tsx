@@ -42,24 +42,27 @@ function App() {
     'japan',
   ] as const;
 
-  const initialPositions = [
-    { left: 6, top: 10 },
-    { left: 85, top: 12 },
-    { left: 10, top: 55 },
-    { left: 80, top: 50 },
-    { left: 45, top: 6 },
-    { left: 20, top: 78 },
-    { left: 70, top: 78 },
-    { left: 50, top: 30 },
-    { left: 30, top: 38 },
-    { left: 60, top: 38 },
-    { left: 2, top: 85 },
-    { left: 92, top: 85 },
-    { left: 40, top: 82 },
-    { left: 55, top: 82 },
-    { left: 25, top: 18 },
-    { left: 75, top: 18 },
-  ];
+  const initialPositions = useMemo(
+    () => [
+      { left: 6, top: 10 },
+      { left: 85, top: 12 },
+      { left: 10, top: 55 },
+      { left: 80, top: 50 },
+      { left: 45, top: 6 },
+      { left: 20, top: 78 },
+      { left: 70, top: 78 },
+      { left: 50, top: 30 },
+      { left: 30, top: 38 },
+      { left: 60, top: 38 },
+      { left: 2, top: 85 },
+      { left: 92, top: 85 },
+      { left: 40, top: 82 },
+      { left: 55, top: 82 },
+      { left: 25, top: 18 },
+      { left: 75, top: 18 },
+    ],
+    []
+  );
 
   const [positions, setPositions] = useState(() =>
     initialPositions.map((p) => ({ left: p.left, top: p.top }))
@@ -67,7 +70,7 @@ function App() {
 
   const mounted = useRef(false);
 
-  const pickRandomPosition = () => {
+  const pickRandomPosition = useCallback(() => {
     const avoid = { left: 30, right: 70, top: 20, bottom: 70 };
     for (let attempts = 0; attempts < 50; attempts++) {
       const left = Math.round(Math.random() * 96);
@@ -78,7 +81,7 @@ function App() {
       return { left, top };
     }
     return initialPositions[Math.floor(Math.random() * initialPositions.length)];
-  };
+  }, [initialPositions]);
 
   useEffect(() => {
     mounted.current = true;
@@ -95,7 +98,7 @@ function App() {
       clearInterval(interval);
       mounted.current = false;
     };
-  }, []);
+  }, [pickRandomPosition]);
 
   return (
     <div className="app-wrapper">
