@@ -1,5 +1,6 @@
 import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import CountdownTimer from './components/CountdownTimer';
+import DateSimulator from './components/DateSimulator';
 import Flag from './components/Flag';
 import Footer from './components/Footer';
 import SoccerBall from './components/SoccerBall';
@@ -8,6 +9,9 @@ import './index.css';
 import { CountdownConfig } from './types/countdown';
 
 function App() {
+  // Estado para a data simulada (apenas em DEV)
+  const [simulatedDate, setSimulatedDate] = useState<Date | null>(null);
+
   const onComplete = useCallback(() => {
     console.log('A Copa começou!');
   }, []);
@@ -137,8 +141,13 @@ function App() {
           <Trophy />
         </div>
 
-        <CountdownTimer config={worldCupConfig} />
+        <CountdownTimer config={worldCupConfig} simulatedDate={simulatedDate} />
       </div>
+
+      {/* Simulador de data - apenas visível em desenvolvimento */}
+      {process.env.NODE_ENV === 'development' && (
+        <DateSimulator onDateChange={setSimulatedDate} />
+      )}
 
       <Footer />
     </div>

@@ -1,0 +1,54 @@
+{
+  "semifinals": {
+    "match1": {
+      "team1": "BRA",
+      "team2": "ARG",
+      "date": "2026-07-08",
+      "winner": "BRA"
+    },
+    "match2": {
+      "team1": "FRA",
+      "team2": "GER",
+      "date": "2026-07-09",
+      "winner": "FRA"
+    }
+  },
+  "thirdPlace": {
+    "team1": null,
+    "team2": null,
+    "date": "2026-07-12",
+    "winner": null
+  },
+  "final": {
+    "team1": null,
+    "team2": null,
+    "date": "2026-07-13",
+    "winner": null
+  },
+  "instructions": {
+    "pt": "Atualize este arquivo conforme os times avançam nas fases. Use códigos ISO de 3 letras (BRA, ARG, FRA, etc). Os vencedores das semifinais (semifinals.match1.winner e semifinals.match2.winner) serão automaticamente exibidos como finalistas. Os perdedores das semifinais jogarão a disputa de 3º lugar.",
+    "en": "Update this file as teams advance through phases. Use 3-letter ISO codes (BRA, ARG, FRA, etc). Winners from semifinals will automatically be displayed as finalists. Losers from semifinals will play the third-place match."
+  },
+  "teamNames": {
+    "BRA": "Brasil",
+    "ARG": "Argentina",
+    "FRA": "França",
+    "GER": "Alemanha",
+    "ESP": "Espanha",
+    "ENG": "Inglaterra",
+    "NED": "Holanda",
+    "POR": "Portugal",
+    "ITA": "Itália",
+    "URU": "Uruguai",
+    "BEL": "Bélgica",
+    "MEX": "México",
+    "USA": "Estados Unidos",
+    "CAN": "Canadá",
+    "JPN": "Japão",
+    "KOR": "Coreia do Sul",
+    "CHI": "Chile",
+    "COL": "Colômbia",
+    "CRO": "Croácia",
+    "SUI": "Suíça"
+  }
+}

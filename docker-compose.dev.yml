@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # Aplicação em modo desenvolvimento com hot reload
   copa2026-dev:
