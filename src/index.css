@@ -156,11 +156,18 @@ body {
   z-index: 10;
 }
 
-.trophy-container svg,
-.trophy-svg {
-  width: 90px;
-  height: 90px;
-  filter: drop-shadow(0 10px 20px rgba(255, 215, 0, 0.3));
+.trophy-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.trophy-image {
+  width: 100px;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 25px rgba(255, 215, 0, 0.4));
 }
 
 /* Countdown Container - Mobile First */
@@ -512,9 +519,24 @@ body {
   transform: scale(1.05);
 }
 
+.footer-separator {
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+  user-select: none;
+}
+
+.footer-version {
+  font-size: 0.7rem;
+  color: rgba(255, 215, 0, 0.75);
+  font-weight: 500;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
 .footer-year {
-  font-size: 0.66rem;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
 }
 
 /* Animações */
@@ -703,10 +725,9 @@ body {
     left: 12%;
   }
 
-  .trophy-container svg,
-  .trophy-svg {
-    width: 110px;
-    height: 110px;
+  .trophy-image {
+    width: 120px;
+    max-height: 160px;
   }
 
   .countdown-container {
@@ -854,10 +875,9 @@ body {
     opacity: 0.5;
   }
 
-  .trophy-container svg,
-  .trophy-svg {
-    width: 130px;
-    height: 130px;
+  .trophy-image {
+    width: 140px;
+    max-height: 190px;
   }
 
   .countdown-container {
@@ -971,10 +991,9 @@ body {
     height: 100px;
   }
 
-  .trophy-container svg,
-  .trophy-svg {
-    width: 150px;
-    height: 150px;
+  .trophy-image {
+    width: 160px;
+    max-height: 220px;
   }
 
   .flag {
